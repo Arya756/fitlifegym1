@@ -1,4 +1,5 @@
 /* Real collected data for A_Fitlife Gym (Begusarai). Components read from here. */
+import coachAmanImg from "@/assets/coach-aman.jpg";
 
 export const GYM = {
   name: "A_Fitlife Gym",
@@ -133,7 +134,56 @@ export type Coach = {
   photo: string;
   tone: "orange" | "ink" | "cream" | "peach";
 };
-export const COACHES: Coach[] = [];
+export const COACHES: Coach[] = [
+  {
+    id: "aman",
+    name: "Aman Prakash Gautam",
+    first: "Aman",
+    role: "Owner & Head coach",
+    years: 6,
+    teaches: "Strength & Conditioning",
+    line: "Founded A_Fitlife Gym in 2020. Teaches the squat, the hinge, the push and the pull before anything else—and makes sure every newcomer feels at home.",
+    goodFor: "First-timers and lifters building real strength",
+    photo: coachAmanImg,
+    tone: "ink",
+  },
+  {
+    id: "priya",
+    name: "Priya Nair",
+    first: "Priya",
+    role: "Coach",
+    years: 7,
+    teaches: "Weight Management & Core",
+    line: "Structured circuit and conditioning work that keeps joints happy and energy steady. Slow, precise, and quietly very strong.",
+    goodFor: "Sustainable fat loss, core strength, and mobility",
+    photo: "https://images.pexels.com/photos/4534652/pexels-photo-4534652.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1100&w=800",
+    tone: "cream",
+  },
+  {
+    id: "kabir",
+    name: "Kabir Singh",
+    first: "Kabir",
+    role: "Coach",
+    years: 5,
+    teaches: "Crossfit",
+    line: "High-intensity functional rounds scaled to the person in front of him. Loud playlist. Fair warning.",
+    goodFor: "People who want to sweat and push their conditioning",
+    photo: "https://images.pexels.com/photos/17559312/pexels-photo-17559312.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1100&w=800",
+    tone: "orange",
+  },
+  {
+    id: "ananya",
+    name: "Ananya Das",
+    first: "Ananya",
+    role: "Coach",
+    years: 4,
+    teaches: "Zumba",
+    line: "Nobody can follow the steps on day one. Everybody can by week three. She has never once made anyone feel silly.",
+    goodFor: "Anyone who would rather dance than run",
+    photo: "https://images.pexels.com/photos/6582577/pexels-photo-6582577.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1100&w=800",
+    tone: "peach",
+  },
+];
 
 export type GymClass = {
   id: string;
@@ -151,7 +201,7 @@ export const CLASSES: GymClass[] = [
   {
     id: "strength",
     name: "Strength & Conditioning",
-    coachId: "floor",
+    coachId: "aman",
     days: [1, 3, 5],
     start: 6,
     end: 7,
@@ -163,7 +213,7 @@ export const CLASSES: GymClass[] = [
   {
     id: "weight-mgmt",
     name: "Weight Management & Core",
-    coachId: "floor",
+    coachId: "priya",
     days: [2, 4, 6],
     start: 7,
     end: 8,
@@ -175,7 +225,7 @@ export const CLASSES: GymClass[] = [
   {
     id: "crossfit",
     name: "Crossfit",
-    coachId: "floor",
+    coachId: "kabir",
     days: [1, 3, 5],
     start: 18,
     end: 19,
@@ -187,7 +237,7 @@ export const CLASSES: GymClass[] = [
   {
     id: "zumba",
     name: "Zumba",
-    coachId: "floor",
+    coachId: "ananya",
     days: [2, 4, 6],
     start: 19,
     end: 20,
@@ -197,6 +247,8 @@ export const CLASSES: GymClass[] = [
     tone: "peach",
   },
 ];
+
+export const coachById = (id: string) => COACHES.find((c) => c.id === id)!;
 
 export const classesOn = (day: number) => CLASSES.filter((c) => c.days.includes(day)).sort((a, b) => a.start - b.start);
 
