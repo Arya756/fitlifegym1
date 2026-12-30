@@ -47,7 +47,7 @@ export function Story() {
                 Reviewers on Google Maps highlight its spacious floor, modern equipment, and energetic atmosphere.
               </p>
               <p>
-                Listed services include Gym, Crossfit, Zumba, Weight Management, Get Your Own Trainer, Sauna, and wheelchair-accessible car parking—with payments accepted via{" "}
+                Listed services include Gym, Crossfit, Zumba, Weight Management, Get Your Own Trainer, Sauna, and wheelchair-accessible car parking, with payments accepted via{" "}
                 {GYM.payments.join(", ")}.
               </p>
             </div>

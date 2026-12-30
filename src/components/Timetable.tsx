@@ -165,7 +165,7 @@ export function Timetable() {
                   </button>
                 </div>
                 <p className="mt-3 font-display text-base font-semibold wdth-95">
-                  {sel.days.map((d) => DAY_SHORT[d]).join(" · ")} — {fmtHour(sel.start)} to {fmtHour(sel.end)}
+                  {sel.days.map((d) => DAY_SHORT[d]).join(" · ")} · {fmtHour(sel.start)} to {fmtHour(sel.end)}
                 </p>
                 <p className="mt-4 text-[15px] leading-relaxed opacity-80">{sel.blurb}</p>
                 <dl className="mt-5 grid grid-cols-2 gap-3 text-sm">

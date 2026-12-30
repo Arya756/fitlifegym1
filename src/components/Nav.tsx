@@ -15,7 +15,7 @@ const LINKS: [string, string][] = [
 
 export function Logo({ className = "" }: { className?: string }) {
   return (
-    <a href="#top" className={`flex items-center gap-2.5 ${className}`} aria-label={`${GYM.name} — back to top`}>
+    <a href="#top" className={`flex items-center gap-2.5 ${className}`} aria-label={`${GYM.name}, back to top`}>
       <img
         src={logoImg}
         alt=""

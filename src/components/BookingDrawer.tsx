@@ -218,7 +218,7 @@ function Ticket({ b, fresh, onClose, onReset }: { b: TrialConfirmation; fresh: b
       b,
       `Visit to ${GYM.name}`,
       where,
-      `Ref ${b.reference}. Arrive around ${fmtHour(b.hour)}${service ? ` — interested in ${service.name}` : ""}. Phone: ${GYM.phone}`
+      `Ref ${b.reference}. Arrive around ${fmtHour(b.hour)}${service ? `, interested in ${service.name}` : ""}. Phone: ${GYM.phone}`
     );
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -228,7 +228,7 @@ function Ticket({ b, fresh, onClose, onReset }: { b: TrialConfirmation; fresh: b
     setTimeout(() => URL.revokeObjectURL(url), 2000);
   };
   const wa = `https://wa.me/${GYM.whatsappNumber}?text=${encodeURIComponent(
-    `Hi ${GYM.name}, I'm planning to visit on ${longDate(date)} around ${fmtHour(b.hour)}${service ? ` (interested in ${service.name})` : ""}. Ref: ${b.reference}. — ${b.name}`
+    `Hi ${GYM.name}, I'm planning to visit on ${longDate(date)} around ${fmtHour(b.hour)}${service ? ` (interested in ${service.name})` : ""}. Ref: ${b.reference}. ${b.name}`
   )}`;
 
   return (

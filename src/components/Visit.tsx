@@ -157,7 +157,7 @@ export function Visit() {
                   </div>
                   <blockquote className="flex-1 font-display text-lg font-semibold leading-snug wdth-96">{r.text}</blockquote>
                   <div className="mt-5 border-t border-ink/10 pt-3">
-                    <p className="text-sm font-semibold text-ink/80">— {r.name}</p>
+                    <p className="text-sm font-semibold text-ink/80">{r.name}</p>
                     {r.ownerReply && (
                       <p className="mt-1.5 line-clamp-2 border-l-2 border-orange/60 pl-3 text-xs leading-relaxed text-ink/60" title={r.ownerReply}>
                         <strong className="text-ink/80">Owner reply:</strong> {r.ownerReply}

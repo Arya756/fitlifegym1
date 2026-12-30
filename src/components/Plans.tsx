@@ -45,7 +45,7 @@ export function Plans() {
                 Membership &amp; services.
               </h2>
               <p className="mt-5 max-w-[46ch] text-[17px] leading-relaxed text-ink/70">
-                Public fee boards aren't listed online yet—reviewers describe charges as nominal. Pick what you're looking for to book a visit or ask directly on WhatsApp.
+                Public fee boards aren't listed online yet, though reviewers describe charges as nominal. Pick what you're looking for to book a visit or ask directly on WhatsApp.
               </p>
 
               <fieldset className="mt-9">

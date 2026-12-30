@@ -61,10 +61,10 @@ export function Coaches() {
                     </div>
                     <p className="mt-3 text-[13px] leading-snug">{c.line}</p>
                     <p className="mt-2.5 text-[12px] leading-snug">
-                      <span className="font-display font-bold uppercase tracking-wider wdth-85">Good for</span> — {c.goodFor}
+                      <span className="font-display font-bold uppercase tracking-wider wdth-85">Good for:</span> {c.goodFor}
                     </p>
                     <p className="mt-2.5 border-t border-ink/20 pt-2.5 font-display text-[12px] font-semibold wdth-92">
-                      {cls.days.map((d) => DAY_SHORT[d]).join(" · ")} — {fmtHour(cls.start)} to {fmtHour(cls.end)} · {cls.seats} seats
+                      {cls.days.map((d) => DAY_SHORT[d]).join(" · ")} · {fmtHour(cls.start)} to {fmtHour(cls.end)} · {cls.seats} seats
                     </p>
                     <button
                       type="button"

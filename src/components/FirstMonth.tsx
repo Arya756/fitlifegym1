@@ -23,7 +23,7 @@ const MILESTONES = [
   {
     day: 14,
     title: "Mix up the training.",
-    text: "Explore the fitness options on offer—whether that's standard strength training, Crossfit, Zumba, or asking about personal training.",
+    text: "Explore the fitness options on offer, whether that's standard strength training, Crossfit, Zumba, or asking about personal training.",
   },
   {
     day: 21,

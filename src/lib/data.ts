@@ -142,7 +142,7 @@ export const COACHES: Coach[] = [
     role: "Owner & Head coach",
     years: 6,
     teaches: "Strength & Conditioning",
-    line: "Founded A_Fitlife Gym in 2020. Teaches the squat, the hinge, the push and the pull before anything else—and makes sure every newcomer feels at home.",
+    line: "Founded A_Fitlife Gym in 2020. Teaches the squat, the hinge, the push and the pull before anything else, and makes sure every newcomer feels at home.",
     goodFor: "First-timers and lifters building real strength",
     photo: coachAmanImg,
     tone: "ink",
@@ -231,7 +231,7 @@ export const CLASSES: GymClass[] = [
     end: 19,
     seats: 18,
     level: "Intermediate · scalable",
-    blurb: "High-intensity functional intervals—kettlebells, sleds, rowing, and bodyweight rounds scaled to your pace.",
+    blurb: "High-intensity functional intervals: kettlebells, sleds, rowing, and bodyweight rounds scaled to your pace.",
     tone: "orange",
   },
   {
