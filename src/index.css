@@ -1,0 +1,195 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #121212;
+  --color-ink-2: #262626;
+  --color-ink-3: #4a4a4a;
+  --color-orange: #ff5c1a;
+  --color-orange-deep: #d84608;
+  --color-peach: #ffb98c;
+  --color-cream: #f6f1e8;
+  --color-cream-2: #ece5d8;
+  --color-paper: #fffdf9;
+  --color-stone: #d7d0c5;
+
+  --font-display: "Anybody", "Arial Narrow", Impact, sans-serif;
+  --font-sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --ease-snap: cubic-bezier(0.2, 1.4, 0.35, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+
+  --animate-tape: tape 38s linear infinite;
+  --animate-stamp: stamp 0.55s cubic-bezier(0.2, 1.4, 0.35, 1) both;
+  --animate-ticket: ticket 0.6s cubic-bezier(0.25, 1, 0.5, 1) both;
+  --animate-pulse-dot: pulse-dot 1.6s ease-in-out infinite;
+  --animate-rise: rise 0.5s cubic-bezier(0.25, 1, 0.5, 1) both;
+  --animate-drawer: drawer 0.45s cubic-bezier(0.25, 1, 0.5, 1) both;
+  --animate-sheet: sheet 0.45s cubic-bezier(0.25, 1, 0.5, 1) both;
+  --animate-fade: fade 0.3s ease-out both;
+
+  @keyframes drawer {
+    from {
+      transform: translateX(100%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+  @keyframes sheet {
+    from {
+      transform: translateY(100%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes tape {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes stamp {
+    0% {
+      opacity: 0;
+      transform: scale(2.2) rotate(-18deg);
+    }
+    60% {
+      opacity: 1;
+      transform: scale(0.94) rotate(-9deg);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1) rotate(-10deg);
+    }
+  }
+  @keyframes ticket {
+    from {
+      opacity: 0;
+      transform: translateY(28px) rotate(1.5deg);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) rotate(0);
+    }
+  }
+  @keyframes pulse-dot {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 55%, transparent);
+    }
+    70% {
+      box-shadow: 0 0 0 7px transparent;
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* Variable-width utilities for Anybody: wdth-70, wdth-125 … (weight still comes from font-* classes) */
+@utility wdth-* {
+  font-variation-settings: "wdth" --value(integer);
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+:root {
+  --nav-h: 3.75rem;
+  --load: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--color-orange);
+  color: var(--color-ink);
+}
+
+/* Poster-style buttons: hard offset shadow instead of soft glow */
+.btn {
+  @apply inline-flex items-center justify-center gap-2 whitespace-nowrap border-2 border-ink font-display font-bold uppercase tracking-wide transition-[transform,box-shadow,background-color,color] duration-150;
+  font-variation-settings: "wdth" 92;
+}
+.btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 0 var(--color-ink);
+}
+.btn:active {
+  transform: translate(0, 0);
+  box-shadow: 0 0 0 0 var(--color-ink);
+}
+.btn-orange {
+  @apply bg-orange text-ink;
+}
+.btn-ink {
+  @apply bg-ink text-cream;
+}
+.btn-paper {
+  @apply bg-paper text-ink;
+}
+.btn-on-ink {
+  @apply border-cream;
+}
+.btn-on-ink:hover {
+  box-shadow: 4px 4px 0 0 var(--color-orange);
+}
+
+.hairline {
+  background-image: linear-gradient(to right, currentColor 0, currentColor 100%);
+  background-size: 100% 1px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+}
+
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-tape {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
