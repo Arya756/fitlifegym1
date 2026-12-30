@@ -49,6 +49,9 @@ export const GYM = {
     count: 236,
     source: "Google Maps",
   },
+  noJoiningFeeUntil: "31 January 2027",
+  dayPass: 200,
+  refund: "Full refund within 3 days of joining if the membership is unused. None after that.",
   holidayNotice: "Open on 1 January 2027 (5:00 AM – 9:30 PM).",
 };
 
@@ -249,6 +252,28 @@ export const CLASSES: GymClass[] = [
 ];
 
 export const coachById = (id: string) => COACHES.find((c) => c.id === id)!;
+
+/* ------------------------------------------------------------ plans (sample pricing) */
+export type Plan = {
+  id: string;
+  name: string;
+  months: number;
+  price: number;
+  days: number;
+  includes: string[];
+  classes: "none" | "two" | "all";
+  diet: number;
+  freeze: boolean;
+};
+export const PLANS: Plan[] = [
+  { id: "m1", name: "Monthly", months: 1, price: 1500, days: 30, includes: ["Full gym floor", "Locker"], classes: "none", diet: 0, freeze: false },
+  { id: "m3", name: "3 months", months: 3, price: 4000, days: 90, includes: ["Full gym floor", "Locker", "2 group classes a week"], classes: "two", diet: 0, freeze: false },
+  { id: "m6", name: "6 months", months: 6, price: 7200, days: 180, includes: ["Full gym floor", "Locker", "All group classes", "1 diet consultation"], classes: "all", diet: 1, freeze: false },
+  { id: "m12", name: "Yearly", months: 12, price: 12000, days: 365, includes: ["Full gym floor", "Locker", "All group classes", "4 diet consultations", "1-month freeze"], classes: "all", diet: 4, freeze: true },
+];
+export const PT = { price: 5000, sessions: 12, note: "on top of any membership" };
+export const inr = (n: number) => "₹" + n.toLocaleString("en-IN");
+export const perDay = (p: Plan) => Math.round(p.price / p.days);
 
 export const classesOn = (day: number) => CLASSES.filter((c) => c.days.includes(day)).sort((a, b) => a.start - b.start);
 
