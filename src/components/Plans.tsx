@@ -41,10 +41,10 @@ export function Plans() {
           {/* Inquiry / Selector */}
           <div className="lg:col-span-5">
             <div className="lg:sticky lg:top-[calc(var(--nav-h)+2rem)]">
-              <h2 className="font-display text-[clamp(2.6rem,5.5vw,5rem)] font-bold leading-[0.9] tracking-[-0.02em] wdth-106">
+              <h2 className="font-display text-[clamp(2.1rem,5.5vw,5rem)] font-bold leading-[0.92] tracking-[-0.02em] wdth-106">
                 Membership &amp; services.
               </h2>
-              <p className="mt-5 max-w-[46ch] text-[17px] leading-relaxed text-ink/70">
+              <p className="mt-4 max-w-[46ch] text-[15px] leading-relaxed text-ink/70 sm:mt-5 sm:text-[17px]">
                 Public fee boards aren't listed online yet, though reviewers describe charges as nominal. Pick what you're looking for to book a visit or ask directly on WhatsApp.
               </p>
 
@@ -60,7 +60,7 @@ export function Plans() {
                         role="radio"
                         aria-checked={on}
                         onClick={() => setGoal(g.id)}
-                        className={`h-11 border-2 border-ink px-4 font-display text-[15px] font-semibold wdth-95 transition-colors ${on ? "bg-ink text-cream" : "bg-transparent hover:bg-ink/5"}`}
+                        className={`min-h-[2.75rem] border-2 border-ink px-4 py-2 text-left font-display text-[14px] font-semibold leading-snug wdth-95 transition-colors sm:text-[15px] ${on ? "bg-ink text-cream" : "bg-transparent hover:bg-ink/5"}`}
                       >
                         {g.label}
                       </button>
@@ -71,7 +71,7 @@ export function Plans() {
 
               <div key={selected.id} className="animate-rise mt-9 border-l-4 border-orange bg-cream p-5 sm:p-6">
                 <p className="font-display text-sm font-semibold uppercase tracking-wider text-ink/55 wdth-85">Your selection</p>
-                <p className="mt-1 font-display text-3xl font-bold leading-none wdth-108 sm:text-4xl">{selected.title}</p>
+                <p className="mt-1 font-display text-2xl font-bold leading-tight wdth-108 sm:text-4xl">{selected.title}</p>
                 <p className="mt-3 text-[15px] leading-relaxed text-ink/75">{selected.detail}</p>
                 <div className="mt-5 flex flex-wrap gap-3">
                   <button type="button" onClick={() => open({ serviceId: selected.serviceId })} className="btn btn-orange h-12 px-5 text-sm sm:text-base">
@@ -115,7 +115,7 @@ export function Plans() {
                     </span>
                     <div>
                       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                        <h3 className="font-display text-2xl font-bold leading-none wdth-105 sm:text-3xl">{p.name}</h3>
+                        <h3 className="font-display text-xl font-bold leading-tight wdth-105 sm:text-3xl">{p.name}</h3>
                         <span className={`font-display text-[11px] font-bold uppercase tracking-wider wdth-90 ${on ? "text-orange" : "text-ink/55"}`}>{p.category}</span>
                       </div>
                       <p className={`mt-2 max-w-[52ch] text-sm leading-relaxed ${on ? "text-cream/80" : "text-ink/70"}`}>{p.blurb}</p>

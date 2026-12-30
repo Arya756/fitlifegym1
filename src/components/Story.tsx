@@ -33,7 +33,7 @@ export function Story() {
       <div className="mx-auto max-w-[1500px] px-4 pb-16 pt-20 sm:px-6 md:pb-24 md:pt-28 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
           <div ref={ref} className="lg:col-span-7">
-            <h2 className="font-display text-[clamp(2.3rem,4.8vw,4.5rem)] leading-[0.92] tracking-[-0.02em]">
+            <h2 className="font-display text-[clamp(2rem,4.8vw,4.5rem)] leading-[0.94] tracking-[-0.02em]">
               <span className="block" style={heavy("0s")}>
                 {GYM.name}. Begusarai. {GYM.since}.
               </span>
@@ -41,7 +41,7 @@ export function Story() {
                 {GYM.line}.
               </span>
             </h2>
-            <div className="mt-10 grid gap-6 text-[17px] leading-relaxed text-ink/75 sm:grid-cols-2 sm:gap-10">
+            <div className="mt-8 grid gap-5 text-[15px] leading-relaxed text-ink/75 sm:mt-10 sm:grid-cols-2 sm:gap-10 sm:text-[17px]">
               <p>
                 Founded by <strong className="text-ink">{GYM.owner}</strong> in 2020, {GYM.name} is a unisex gym on {GYM.address.l1}, {GYM.address.l2}.
                 Reviewers on Google Maps highlight its spacious floor, modern equipment, and energetic atmosphere.
@@ -85,7 +85,7 @@ export function Story() {
                 i > 0 ? "md:border-l md:border-ink/15 md:pl-8" : "md:pl-0"
               } ${i < 3 ? "md:border-r-0 md:pr-8" : "md:pr-0"}`}
             >
-              <dd className="flex items-baseline gap-1.5 font-display text-4xl font-bold leading-none tracking-tight wdth-108 sm:text-5xl xl:text-[3.75rem]">
+              <dd className="flex items-baseline gap-1.5 font-display text-3xl font-bold leading-none tracking-tight wdth-108 sm:text-5xl xl:text-[3.75rem]">
                 {f.n === `${GYM.rating.score}★` ? (
                   <>
                     <span>{GYM.rating.score}</span>

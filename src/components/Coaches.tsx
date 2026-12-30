@@ -18,10 +18,10 @@ export function Coaches() {
     <section id="coaches" className="scroll-mt-[var(--nav-h)] bg-ink text-cream">
       <div className="mx-auto max-w-[1500px] px-4 py-20 sm:px-6 md:py-28 lg:px-8">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
-          <h2 className="font-display text-[clamp(2.6rem,5.5vw,5rem)] font-bold leading-[0.9] tracking-[-0.02em] wdth-106 lg:col-span-7">
+          <h2 className="font-display text-[clamp(2.1rem,5.5vw,5rem)] font-bold leading-[0.92] tracking-[-0.02em] wdth-106 lg:col-span-7">
             Four people you'll <span className="text-orange">get to know.</span>
           </h2>
-          <p className="max-w-[46ch] text-[17px] leading-relaxed text-cream/70 lg:col-span-5 lg:justify-self-end">
+          <p className="max-w-[46ch] text-[15px] leading-relaxed text-cream/70 sm:text-[17px] lg:col-span-5 lg:justify-self-end">
             Led by {GYM.owner}, our coaches run the floor and group sessions at {GYM.name}. Tap a card to see what they teach.
           </p>
         </div>

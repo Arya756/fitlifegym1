@@ -192,8 +192,8 @@ export function BarbellLoader({
         />
       ))}
 
-      <div className="pointer-events-none absolute left-0 top-[6%] px-[max(1.25rem,3.4cqw)]">
-        <h1 className="leading-[0.82] tracking-[-0.045em]" style={{ fontSize: tall ? "min(19cqw, 16cqh)" : "min(12.5cqw, 24cqh)" }}>
+      <div className="pointer-events-none absolute left-0 top-[4%] px-[max(1.25rem,3.4cqw)] sm:top-[6%]">
+        <h1 className="leading-[0.86] tracking-[-0.04em]" style={{ fontSize: tall ? "min(13cqw, 11cqh)" : "min(12.5cqw, 24cqh)" }}>
           {shownLines.map((l) => (
             <span key={l} className="block" style={{ ...type, transition: "font-variation-settings .6s cubic-bezier(.2,1.5,.35,1)" }}>
               {l}
@@ -201,7 +201,7 @@ export function BarbellLoader({
           ))}
         </h1>
         {hint && (
-          <div className="mt-4 max-w-[34ch] text-[15px] leading-snug sm:mt-6 sm:text-base" style={{ fontVariationSettings: '"wdth" 96, "wght" 520' }}>
+          <div className="mt-2.5 max-w-[32ch] text-[13px] leading-snug sm:mt-5 sm:max-w-[34ch] sm:text-base" style={{ fontVariationSettings: '"wdth" 96, "wght" 520' }}>
             {hint}
           </div>
         )}
@@ -212,15 +212,15 @@ export function BarbellLoader({
       {aside && <div className="pointer-events-auto absolute bottom-0 right-0 hidden p-[max(1.25rem,3.4cqw)] md:block">{aside}</div>}
 
       <div className="pointer-events-none absolute bottom-0 left-0 p-[max(1.25rem,3.4cqw)]">
-        <p className="flex items-baseline gap-3" aria-live="polite">
-          <span className="text-5xl leading-none tracking-[-0.03em]" style={{ fontVariationSettings: '"wdth" 120, "wght" 850' }}>
+        <p className="flex items-baseline gap-2.5 sm:gap-3" aria-live="polite">
+          <span className="text-4xl leading-none tracking-[-0.03em] sm:text-5xl" style={{ fontVariationSettings: '"wdth" 120, "wght" 850' }}>
             {total} kg
           </span>
-          <span className="text-lg" style={{ fontVariationSettings: '"wdth" 95, "wght" 550' }}>
+          <span className="text-base sm:text-lg" style={{ fontVariationSettings: '"wdth" 95, "wght" 550' }}>
             {Math.round(total * 2.2046)} lb
           </span>
         </p>
-        <div className="pointer-events-auto mt-5 flex flex-wrap items-center gap-2" role="group" aria-label="Load the bar">
+        <div className="pointer-events-auto mt-3 flex flex-wrap items-center gap-2 sm:mt-5" role="group" aria-label="Load the bar">
           {plates.map((p) => (
             <button
               key={p.kg}

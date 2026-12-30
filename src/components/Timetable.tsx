@@ -53,8 +53,8 @@ export function Timetable() {
       <div className="mx-auto max-w-[1500px] px-4 py-20 sm:px-6 md:py-28 lg:px-8">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <h2 className="font-display text-[clamp(2.6rem,5.5vw,5rem)] font-bold leading-[0.9] tracking-[-0.02em] wdth-106">Hours &amp; floor options.</h2>
-            <p className="mt-4 max-w-[56ch] text-[17px] leading-relaxed text-ink/70">
+            <h2 className="font-display text-[clamp(2.1rem,5.5vw,5rem)] font-bold leading-[0.92] tracking-[-0.02em] wdth-106">Hours &amp; floor options.</h2>
+            <p className="mt-4 max-w-[56ch] text-[15px] leading-relaxed text-ink/70 sm:text-[17px]">
               <span className="font-semibold text-ink">
                 {DAY_LONG[today]}, {now.toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit" })}.
               </span>{" "}
@@ -82,7 +82,49 @@ export function Timetable() {
 
         <div className="mt-10 grid gap-10 lg:grid-cols-12">
           <div className={`relative ${sel ? "lg:col-span-8" : "lg:col-span-12"}`}>
-            <div className="relative ml-11 h-5 sm:ml-16">
+            {/* Mobile clean day-by-day list (avoids overlapping timeline labels on narrow screens) */}
+            <ol className="divide-y divide-ink/15 border-y border-ink/15 sm:hidden">
+              {ORDER.map((d) => {
+                const isToday = d === today;
+                const cls = classesOn(d);
+                return (
+                  <li key={d} className={`py-3.5 ${isToday ? "-mx-4 bg-orange/[0.07] px-4" : ""}`}>
+                    <div className="flex items-baseline justify-between gap-2">
+                      <span className={`font-display text-base font-bold uppercase wdth-95 ${isToday ? "text-orange-deep" : ""}`}>
+                        {DAY_LONG[d]}
+                        {isToday && <span className="ml-2 text-[10px] tracking-wider">· today</span>}
+                      </span>
+                      <span className="text-xs font-semibold text-ink/55">{HOURS[d].length ? "5:00 AM – 9:30 PM" : "Closed"}</span>
+                    </div>
+                    {cls.length > 0 && (
+                      <div className="mt-2.5 flex flex-wrap gap-2">
+                        {cls.map((c) => {
+                          const dim = focus && focus !== c.id;
+                          return (
+                            <button
+                              key={c.id}
+                              type="button"
+                              onClick={() => setSelected(selected === c.id && sel ? null : c.id)}
+                              className={`flex items-center gap-2 border border-ink/20 px-2.5 py-1.5 text-left font-display text-xs font-semibold wdth-95 transition-opacity ${
+                                selected === c.id ? "border-ink bg-ink text-cream" : "bg-paper text-ink"
+                              } ${dim ? "opacity-25" : "opacity-100"}`}
+                            >
+                              <span className={`h-2.5 w-2.5 shrink-0 ${SWATCH[c.tone]}`} />
+                              <span>{c.name}</span>
+                              <span className="opacity-65">· {fmtHour(c.start)}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </li>
+                );
+              })}
+            </ol>
+
+            {/* Desktop / tablet horizontal timeline */}
+            <div className="hidden sm:block">
+            <div className="relative ml-16 h-5">
               {TICKS.map((h) => (
                 <span key={h} className="absolute -translate-x-1/2 whitespace-nowrap font-display text-[11px] font-semibold uppercase text-ink/50 wdth-85" style={{ left: `${pct(h)}%` }}>
                   {fmtHour(h)}
@@ -90,7 +132,7 @@ export function Timetable() {
               ))}
             </div>
             <ol className="relative">
-              <div className="pointer-events-none absolute inset-y-0 left-11 right-0 sm:left-16" aria-hidden>
+              <div className="pointer-events-none absolute inset-y-0 left-16 right-0" aria-hidden>
                 {TICKS.map((h) => (
                   <span key={h} className="absolute inset-y-0 w-px bg-ink/10" style={{ left: `${pct(h)}%` }} />
                 ))}
@@ -105,13 +147,13 @@ export function Timetable() {
                 const cls = classesOn(d);
                 return (
                   <li key={d} className={`flex items-stretch border-t border-ink/15 last:border-b ${isToday ? "bg-orange/[0.07]" : ""}`}>
-                    <div className="flex w-11 shrink-0 flex-col justify-center py-3 sm:w-16">
-                      <span className={`font-display text-sm font-bold uppercase leading-none wdth-95 sm:text-base ${isToday ? "text-orange-deep" : ""}`}>{DAY_SHORT[d]}</span>
+                    <div className="flex w-16 shrink-0 flex-col justify-center py-3">
+                      <span className={`font-display text-base font-bold uppercase leading-none wdth-95 ${isToday ? "text-orange-deep" : ""}`}>{DAY_SHORT[d]}</span>
                       {isToday && <span className="mt-1 font-display text-[10px] font-semibold uppercase tracking-wider text-orange-deep wdth-85">today</span>}
                     </div>
-                    <div className="relative h-14 flex-1 sm:h-16">
+                    <div className="relative h-16 flex-1">
                       {HOURS[d].map((w) => (
-                        <span key={w.open} className="absolute inset-y-3 bg-ink/[0.07] sm:inset-y-3.5" style={{ left: `${pct(w.open)}%`, width: `${pct(w.close) - pct(w.open)}%` }} aria-hidden />
+                        <span key={w.open} className="absolute inset-y-3.5 bg-ink/[0.07]" style={{ left: `${pct(w.open)}%`, width: `${pct(w.close) - pct(w.open)}%` }} aria-hidden />
                       ))}
                       {cls.map((c) => {
                         const dim = focus && focus !== c.id;
@@ -125,19 +167,19 @@ export function Timetable() {
                             type="button"
                             onClick={() => setSelected(selected === c.id && sel ? null : c.id)}
                             aria-label={`${c.name}, ${DAY_LONG[d]} ${fmtHour(c.start)} to ${fmtHour(c.end)}`}
-                            className={`group absolute inset-y-2 transition-opacity duration-200 sm:inset-y-2.5 ${dim ? "opacity-20" : "opacity-100"}`}
+                            className={`group absolute inset-y-2.5 transition-opacity duration-200 ${dim ? "opacity-20" : "opacity-100"}`}
                             style={{ left: `${left}%`, width: `${width}%`, minWidth: "14px" }}
                           >
                             <span
                               className={`block h-full w-full transition-transform duration-200 group-hover:scale-y-110 ${TONE[c.tone]} ${selected === c.id ? "outline outline-[3px] outline-offset-2 outline-orange-deep" : ""} ${past ? "opacity-50" : ""}`}
                             />
                             <span
-                              className={`absolute top-1/2 -translate-y-1/2 whitespace-nowrap font-display text-xs font-semibold leading-tight wdth-92 sm:text-sm ${
+                              className={`absolute top-1/2 -translate-y-1/2 whitespace-nowrap font-display text-sm font-semibold leading-tight wdth-92 ${
                                 flip ? "right-full mr-2 text-right" : "left-full ml-2 text-left"
                               }`}
                             >
                               {c.name}
-                              <span className="block text-[10px] font-medium text-ink/55 sm:text-[11px]">{fmtHour(c.start)}</span>
+                              <span className="block text-[11px] font-medium text-ink/55">{fmtHour(c.start)}</span>
                             </span>
                           </button>
                         );
@@ -152,6 +194,7 @@ export function Timetable() {
                 );
               })}
             </ol>
+            </div>
             <p className="mt-4 text-xs text-ink/60">{GYM.holidayNotice} Sample weekly batch times shown; confirm live timings at reception.</p>
           </div>
 

@@ -11,8 +11,8 @@ export function Visit() {
       <div className="mx-auto max-w-[1500px] px-4 py-20 sm:px-6 md:py-28 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="min-w-0 lg:col-span-5">
-            <h2 className="font-display text-[clamp(2.6rem,5.5vw,5rem)] font-bold leading-[0.9] tracking-[-0.02em] wdth-106">Come and see it.</h2>
-            <p className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 font-display text-2xl font-bold leading-none wdth-104 sm:text-3xl" aria-live="polite">
+            <h2 className="font-display text-[clamp(2.1rem,5.5vw,5rem)] font-bold leading-[0.92] tracking-[-0.02em] wdth-106">Come and see it.</h2>
+            <p className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 font-display text-xl font-bold leading-none wdth-104 sm:mt-6 sm:text-3xl" aria-live="polite">
               <span className={`inline-block h-3 w-3 rounded-full ${s.open ? "bg-orange text-orange animate-pulse-dot" : "bg-ink/30"}`} aria-hidden />
               {s.label}
               <span className="font-semibold text-ink/55 wdth-95">· {s.detail}</span>

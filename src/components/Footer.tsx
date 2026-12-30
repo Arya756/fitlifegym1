@@ -10,7 +10,7 @@ export function FinalCta() {
   return (
     <section className="border-t-2 border-ink bg-orange text-ink">
       <div ref={ref} className="mx-auto flex max-w-[1500px] flex-col gap-10 px-4 py-20 sm:px-6 md:py-28 lg:flex-row lg:items-end lg:justify-between lg:px-8">
-        <h2 className="font-display text-[clamp(3rem,6.6vw,6.6rem)] leading-[0.86] tracking-[-0.03em]">
+        <h2 className="font-display text-[clamp(2.4rem,6.6vw,6.6rem)] leading-[0.88] tracking-[-0.03em]">
           <span className="block" style={{ fontVariationSettings: seen ? '"wdth" 110, "wght" 900' : '"wdth" 70, "wght" 200', transition: "font-variation-settings 1s cubic-bezier(.2,1.3,.35,1)" }}>
             Eat clean
           </span>
