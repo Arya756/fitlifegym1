@@ -79,10 +79,25 @@ export function Story() {
           {FACTS.map((f, i) => (
             <div
               key={f.n}
-              className={`py-7 pr-5 md:py-9 ${i % 2 === 0 ? "border-r border-ink/15 md:border-r" : "pl-5 md:pl-0 md:border-r md:border-ink/15"} ${i === 3 ? "md:border-r-0" : ""} ${i < 2 ? "border-b border-ink/15 md:border-b-0" : ""} md:px-6 md:first:pl-0 md:last:pr-0`}
+              className={`flex flex-col justify-between py-7 md:py-9 ${
+                i % 2 === 0 ? "border-r border-ink/15 pr-5" : "pl-5"
+              } ${i < 2 ? "border-b border-ink/15 md:border-b-0" : ""} ${
+                i > 0 ? "md:border-l md:border-ink/15 md:pl-8" : "md:pl-0"
+              } ${i < 3 ? "md:border-r-0 md:pr-8" : "md:pr-0"}`}
             >
-              <dd className="font-display text-4xl font-bold leading-none tracking-tight wdth-112 sm:text-5xl md:text-6xl xl:text-7xl">{f.n}</dd>
-              <dt className="mt-3 max-w-[24ch] text-sm leading-snug text-ink/60">{f.t}</dt>
+              <dd className="flex items-baseline gap-1.5 font-display text-4xl font-bold leading-none tracking-tight wdth-108 sm:text-5xl xl:text-[3.75rem]">
+                {f.n === `${GYM.rating.score}★` ? (
+                  <>
+                    <span>{GYM.rating.score}</span>
+                    <span className="text-[0.7em] text-orange-deep" aria-hidden>
+                      ★
+                    </span>
+                  </>
+                ) : (
+                  f.n
+                )}
+              </dd>
+              <dt className="mt-4 max-w-[24ch] text-sm leading-snug text-ink/60">{f.t}</dt>
             </div>
           ))}
         </dl>
