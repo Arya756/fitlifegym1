@@ -50,20 +50,20 @@ export function Coaches() {
 
                   <div
                     className={`absolute inset-x-0 bottom-0 flex flex-col p-5 transition-transform duration-500 ease-[var(--ease-out-quart)] ${PANEL[c.tone]} ${
-                      on ? "translate-y-0" : "translate-y-[calc(100%-5.25rem)] group-hover:translate-y-0"
+                      on ? "translate-y-0" : "translate-y-[calc(100%-5.5rem)] group-hover:translate-y-0"
                     }`}
                   >
-                    <div className="h-[4.25rem]">
-                      <h3 className="font-display text-xl font-bold leading-tight wdth-105 xl:text-2xl">{c.name}</h3>
-                      <p className="mt-1 font-display text-sm font-semibold wdth-95">
+                    <div>
+                      <h3 className="font-display text-lg font-bold leading-tight wdth-104 xl:text-xl">{c.name}</h3>
+                      <p className="mt-1 font-display text-xs font-semibold leading-snug wdth-95 sm:text-sm">
                         {c.role} · {c.teaches}
                       </p>
                     </div>
-                    <p className="mt-2 text-[14px] leading-snug">{c.line}</p>
-                    <p className="mt-3 text-[13px] leading-snug">
+                    <p className="mt-3 text-[13px] leading-snug">{c.line}</p>
+                    <p className="mt-2.5 text-[12px] leading-snug">
                       <span className="font-display font-bold uppercase tracking-wider wdth-85">Good for</span> — {c.goodFor}
                     </p>
-                    <p className="mt-3 border-t border-ink/20 pt-3 font-display text-[13px] font-semibold wdth-92">
+                    <p className="mt-2.5 border-t border-ink/20 pt-2.5 font-display text-[12px] font-semibold wdth-92">
                       {cls.days.map((d) => DAY_SHORT[d]).join(" · ")} — {fmtHour(cls.start)} to {fmtHour(cls.end)} · {cls.seats} seats
                     </p>
                     <button
